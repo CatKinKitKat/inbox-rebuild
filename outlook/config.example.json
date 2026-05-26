@@ -1,0 +1,51 @@
+{
+  "_comment": "Copy to config.json. Defines folders, rules (one per destination folder via fromAddresses/senderContains), and optional remap from old folders to new ones.",
+  "folders": [
+    {"name": "Action"},
+    {"name": "Waiting"},
+    {"name": "Personal"},
+    {"name": "Finance"},
+    {"name": "Receipts"},
+    {"name": "Shipping"},
+    {"name": "Travel"},
+    {"name": "Jobs"},
+    {"name": "Crypto"},
+    {"name": "Newsletters"},
+    {"name": "Notifications"},
+    {"name": "Read Later"},
+    {"name": "Self"}
+  ],
+  "remap": [
+    {"from": "OldFolderName", "to": "Personal"}
+  ],
+  "rules": [
+    {
+      "displayName": "→ Receipts",
+      "moveToFolderName": "Receipts",
+      "sequence": 20,
+      "conditions": {"senderContains": [
+        "@amazon.com", "@ebay.com", "@paypal.com", "@stripe.com"
+      ]},
+      "actions": {"stopProcessingRules": false}
+    },
+    {
+      "displayName": "→ Jobs",
+      "moveToFolderName": "Jobs",
+      "sequence": 50,
+      "conditions": {"fromAddresses": [
+        {"emailAddress": {"address": "jobalerts-noreply@linkedin.com"}}
+      ]},
+      "actions": {"stopProcessingRules": false}
+    },
+    {
+      "displayName": "→ Self",
+      "moveToFolderName": "Self",
+      "sequence": 110,
+      "conditions": {
+        "fromAddresses": [{"emailAddress": {"address": "you@example.com"}}],
+        "sentToMe": true
+      },
+      "actions": {"stopProcessingRules": false}
+    }
+  ]
+}

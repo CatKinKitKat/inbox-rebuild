@@ -1,0 +1,7 @@
+.venv/
+snapshots/
+token_*.json
+azure_config.json
+config.json
+__pycache__/
+*.pyc

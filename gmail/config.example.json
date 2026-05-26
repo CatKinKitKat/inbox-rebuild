@@ -1,0 +1,31 @@
+{
+  "_comment": "Copy to config.json and edit. Defines new labels, filters, and one-time catchup queries.",
+  "preserveLabels": ["STARRED", "IMPORTANT"],
+  "labels": [
+    {"name": "Action"},
+    {"name": "Waiting"},
+    {"name": "Personal"},
+    {"name": "Finance"},
+    {"name": "Receipts"},
+    {"name": "Shipping"},
+    {"name": "Travel"},
+    {"name": "Jobs"},
+    {"name": "Crypto"},
+    {"name": "Newsletters"},
+    {"name": "Notifications"},
+    {"name": "Read Later"},
+    {"name": "Self"}
+  ],
+  "filters": [
+    {"criteria": {"from": "amazon.com"},   "action": {"addLabelNames": ["Receipts"], "removeLabelIds": ["INBOX"]}},
+    {"criteria": {"from": "paypal.com"},   "action": {"addLabelNames": ["Receipts"]}},
+    {"criteria": {"from": "substack.com"}, "action": {"addLabelNames": ["Read Later"]}},
+    {"criteria": {"from": "github.com"},   "action": {"addLabelNames": ["Read Later"]}},
+    {"criteria": {"from": "jobalerts-noreply@linkedin.com"}, "action": {"addLabelNames": ["Jobs"], "removeLabelIds": ["INBOX"]}}
+  ],
+  "catchupQueries": [
+    {"q": "from:(amazon.com OR ebay.com OR paypal.com OR stripe.com)", "addLabelNames": ["Receipts"], "removeLabelIds": ["INBOX"]},
+    {"q": "from:(substack.com OR github.com) older_than:30d",          "addLabelNames": ["Read Later"]},
+    {"q": "from:jobalerts-noreply@linkedin.com",                       "addLabelNames": ["Jobs"]}
+  ]
+}

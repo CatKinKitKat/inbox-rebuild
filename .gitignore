@@ -1,0 +1,19 @@
+# Per-tool runtime state
+*/snapshots/
+*/.venv/
+*/__pycache__/
+*/*.pyc
+
+# Credentials and tokens — NEVER commit
+*/token*.json
+*/credentials.json
+*/azure_config.json
+*/route_config.json
+*/config.json
+*/trash_targets.json
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

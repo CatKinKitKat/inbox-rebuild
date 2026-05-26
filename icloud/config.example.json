@@ -1,0 +1,19 @@
+{
+  "_comment": "Copy to config.json. iCloud rebuild — folders only; rules must be created manually in web UI.",
+  "folders": [
+    {"name": "Action"},
+    {"name": "Waiting"},
+    {"name": "Personal"},
+    {"name": "Finance"},
+    {"name": "Receipts"},
+    {"name": "Shipping"},
+    {"name": "Travel"},
+    {"name": "Jobs"},
+    {"name": "Crypto"},
+    {"name": "Newsletters"},
+    {"name": "Notifications"},
+    {"name": "Read Later"},
+    {"name": "Self"}
+  ],
+  "remap": []
+}

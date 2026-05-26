@@ -1,0 +1,37 @@
+{
+  "description": "Senders whose mail is useless after the fact. Trash anything from these older than 180d.",
+  "min_age_days": 180,
+  "senders": [
+    "accounts@firefox.com",
+    "security@mail.instagram.com",
+    "sa.noreply@samsung-mail.com",
+    "noreply@discordapp.com",
+    "noreply@battle.net",
+    "noreply@e.battle.net",
+    "noreply@login.ubuntu.com",
+    "noreply-marketplace@zoom.us",
+    "account@asus.com",
+    "noreply@google.com",
+    "mailer-daemon@googlemail.com",
+    "notifications@16personalities.com",
+    "noreply.invitations@trustpilotmail.com",
+    "do-not-reply@trello.com",
+    "noreply-photos@google.com",
+    "system@successfactors.com",
+    "noreply@s.seek.co.nz",
+    "noreply@email.instant-gaming.com",
+    "windowsinsiderprogram@e-mail.microsoft.com",
+    "login@meo.pt",
+    "info.customer@paysafecard.com",
+    "agendamentos@farmaciasportuguesas.pt",
+    "noreply@mcdonalds.com"
+  ],
+  "domains": [
+    "surveyeah.com",
+    "cintindex.com",
+    "infinitycopy.ai",
+    "gleam.io",
+    "epik.com",
+    "automate.io"
+  ]
+}

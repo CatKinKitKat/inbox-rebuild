@@ -1,0 +1,7 @@
+.venv/
+snapshots/
+token.json
+config.json
+trash_targets.json
+__pycache__/
+*.pyc

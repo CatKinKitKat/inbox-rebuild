@@ -1,0 +1,48 @@
+name: Bug report
+description: Something broke or did the wrong thing
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which tool?
+      options:
+        - gmail
+        - outlook
+        - icloud
+        - other / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you run, what did you expect, what did you get instead?
+      placeholder: |
+        ran: .venv/bin/python gmail_rebuild.py snapshot
+        expected: snapshot to dump labels
+        got: AttributeError on line 42
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, anything relevant
+      placeholder: macOS 26.4, Python 3.13.1
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output / traceback
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: pii
+    attributes:
+      label: Before submitting
+      options:
+        - label: I scrubbed personal email addresses / tokens / message subjects from anything pasted above
+          required: true

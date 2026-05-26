@@ -1,0 +1,31 @@
+name: Feature / pattern / provider request
+description: Suggest a new sender pattern, a new provider, or a new subcommand
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of request
+      options:
+        - New sender pattern to add to defaults (e.g. "Coinbase newsletters")
+        - New provider (e.g. ProtonMail, FastMail)
+        - New subcommand / capability
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+      description: |
+        For sender patterns: which folder, what addresses/substrings, why it's general
+        enough to belong in defaults (not just your own setup).
+    validations:
+      required: true
+  - type: textarea
+    id: alt
+    attributes:
+      label: Alternatives you considered
+      description: Did you try editing the config locally first? Why is the default wrong?
+    validations:
+      required: false

@@ -1,0 +1,5 @@
+{
+  "_comment": "Copy to azure_config.json. Get client_id from Azure Portal → App registrations → Your app → Application (client) ID. Or from `az ad app create` output (see README).",
+  "client_id": "REPLACE_WITH_AZURE_APP_CLIENT_ID",
+  "authority": "https://login.microsoftonline.com/common"
+}

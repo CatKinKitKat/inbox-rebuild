@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question / discussion
+    url: https://github.com/CatKinKitKat/inbox-rebuild/discussions
+    about: For "how do I do X" questions, post in Discussions instead of an issue.

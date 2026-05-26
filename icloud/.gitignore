@@ -1,0 +1,7 @@
+.venv/
+snapshots/
+credentials.json
+config.json
+icloud_rules.md
+__pycache__/
+*.pyc
