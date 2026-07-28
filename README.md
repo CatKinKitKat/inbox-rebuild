@@ -38,9 +38,9 @@ the same phased playbook:
 
 | Provider | Subdir | Auth | Highlights |
 |---|---|---|---|
-| Gmail | [`gmail/`](gmail/) | Google OAuth (your own GCP OAuth client) | Best surface — full filter/label CRUD, batchModify up to 1000 IDs |
+| Gmail | [`gmail/`](gmail/) | Google OAuth (your own GCP OAuth client) | Best surface: full filter/label CRUD, batchModify up to 1000 IDs |
 | Outlook | [`outlook/`](outlook/) | Microsoft Graph (Azure app, `Mail.ReadWrite`) | Folder-based, rules via Graph API, supports multiple profiles for multi-account |
-| iCloud | [`icloud/`](icloud/) | IMAP + app-specific password | No rules API — script handles bulk historical cleanup, you paste rules into web UI |
+| iCloud | [`icloud/`](icloud/) | IMAP + app-specific password | No rules API: script handles bulk historical cleanup, you paste rules into web UI |
 
 Each one ships with snapshots, dry-run defaults, and brutally opinionated
 trash sweeps. **Nothing destructive happens without `--yes-nuke` on the command line.**
@@ -66,7 +66,7 @@ Same shape everywhere. Adapt to provider semantics (labels vs folders, etc.):
 
 Every command **dry-runs by default**. Add `--yes-nuke` to commit. Every run
 writes a `snapshots/<ts>_<cmd>/` directory with `actions.jsonl` + before/after
-JSON dumps — receipts for your receipts.
+JSON dumps: receipts for your receipts.
 
 ## The 13-folder taxonomy
 
@@ -123,7 +123,7 @@ Then read `gmail/README.md` for the full phase walkthrough. Same shape for
 ## What's not here
 
 - **No GUI.** Read terminal output, write JSON configs. If you want a GUI,
-  Gmail/Outlook/iCloud all have one — that's how you got here in the first place.
+  Gmail/Outlook/iCloud all have one: that's how you got here in the first place.
 - **No automated rules for iCloud.** Apple doesn't expose a rules API.
   The script handles historical cleanup and outputs a `rules.md` you paste
   into iCloud.com web UI manually (~5 min of clicking).

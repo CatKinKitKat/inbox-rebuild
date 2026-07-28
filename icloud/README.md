@@ -1,6 +1,6 @@
-# icloud — inbox-rebuild
+# icloud: inbox-rebuild
 
-iCloud Mail rebuild via IMAP. The annoying cousin of the three — Apple
+iCloud Mail rebuild via IMAP. The annoying cousin of the three: Apple
 doesn't expose a rules API, so this tool only handles historical cleanup.
 You set up forward-going rules manually in the web UI after running it.
 
@@ -42,9 +42,9 @@ python icloud_rebuild.py validate                          # phase 8
 
 Plus standalone scripts:
 
-- `analyze.py` — inbox sender breakdown to markdown
-- `inbox_route.py [--yes-nuke]` — pattern-match inbox by sender, route to folders
-- `dead_mail_sweep.py [--yes-nuke]` — disposable folders >2y → Deleted Messages
+- `analyze.py`: inbox sender breakdown to markdown
+- `inbox_route.py [--yes-nuke]`: pattern-match inbox by sender, route to folders
+- `dead_mail_sweep.py [--yes-nuke]`: disposable folders >2y → Deleted Messages
 
 ## Hide My Email gotcha
 
@@ -80,19 +80,19 @@ python icloud_rebuild.py validate
 
 ## Files
 
-- `icloud_rebuild.py` — main CLI
-- `analyze.py` — sender breakdown
-- `inbox_route.py` — pattern-based routing including Hide My Email
-- `dead_mail_sweep.py` — disposable folder cleanup
-- `SETUP.md` — app-specific password walkthrough
-- `credentials.example.json` — credential template
-- `config.example.json` — folders to create
+- `icloud_rebuild.py`: main CLI
+- `analyze.py`: sender breakdown
+- `inbox_route.py`: pattern-based routing including Hide My Email
+- `dead_mail_sweep.py`: disposable folder cleanup
+- `SETUP.md`: app-specific password walkthrough
+- `credentials.example.json`: credential template
+- `config.example.json`: folders to create
 
 ## Notes
 
 - **`Deleted Messages`, `Sent Messages`, `Junk`** are iCloud's non-standard
   names for Trash, Sent, and Spam folders. The script knows.
 - **App-specific passwords are revocable** at any time from appleid.apple.com.
-  Revoke when you're done — the script can't run again without it.
+  Revoke when you're done: the script can't run again without it.
 - **No rules API means no auto-routing of incoming mail** from this side.
   You'll do that step in the web UI manually after the rebuild.

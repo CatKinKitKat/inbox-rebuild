@@ -13,19 +13,19 @@ python3.13 -m venv .venv
 
 ## What kinds of PRs are welcome
 
-1. **New sender patterns** — if you see a service everyone uses (Netflix
+1. **New sender patterns**: if you see a service everyone uses (Netflix
    receipts, Klarna, Wise, Doordash, …) that isn't covered in the default
    ROUTES, send a PR. Keep it to services with broad audiences, not your
    local credit union.
 
-2. **New providers** — ProtonMail (Bridge / IMAP), FastMail (JMAP),
+2. **New providers**: ProtonMail (Bridge / IMAP), FastMail (JMAP),
    Tutanota… same playbook, new file. The architecture is intentionally
-   self-contained per provider; copy `icloud/` as a starting point and adapt.
+   self-contained per provider. Copy `icloud/` as a starting point and adapt.
 
-3. **Bug fixes** — pattern bugs (especially edge cases like Hide My Email
+3. **Bug fixes**: pattern bugs (especially edge cases like Hide My Email
    aliases, BIMI-modified senders, etc.), Python compat, doc errors.
 
-4. **Doc fixes** — typos, missing setup steps, broken example commands.
+4. **Doc fixes**: typos, missing setup steps, broken example commands.
 
 ## What kinds of PRs are NOT welcome
 
@@ -50,7 +50,7 @@ python3.13 -m venv .venv
 
 ## Testing
 
-There's no automated test suite — this software talks to live providers'
+There's no automated test suite: this software talks to live providers'
 production mailboxes. Test plan for any PR touching script behavior:
 
 1. Dry-run the affected command on your own inbox
@@ -63,13 +63,13 @@ production mailboxes. Test plan for any PR touching script behavior:
 client_secret values, app passwords. The `.gitignore` excludes the
 usual offenders but check `git status` before pushing.
 
-If you accidentally commit secrets, **rotate them immediately** — don't
+If you accidentally commit secrets, **rotate them immediately**: don't
 just rewrite history.
 
 ## Branches
 
-- `main` — always works. PRs target this.
-- Feature branches — name however, just keep them short-lived.
+- `main`: always works. PRs target this.
+- Feature branches: name however, just keep them short-lived.
 
 ## License
 

@@ -1,18 +1,18 @@
-# outlook — inbox-rebuild
+# outlook: inbox-rebuild
 
 Outlook / Microsoft 365 inbox rebuild via the Microsoft Graph API.
 
 ## What this gives you
 
 - Folder CRUD, message rules CRUD, bulk message moves via `$batch`
-- Multi-account support — one Azure app, multiple `--profile` tokens
+- Multi-account support: one Azure app, multiple `--profile` tokens
 - Same destructive playbook as gmail/, adapted to folder semantics
 
 ## Setup
 
 See [SETUP.md](SETUP.md). Short version:
 
-1. Register a multi-tenant + personal MSA Azure app — either via the
+1. Register a multi-tenant + personal MSA Azure app: either via the
    Portal (slow but pointy-clicky) or via the `az` CLI (fast, headless).
 2. Grant `Mail.ReadWrite`, `MailboxSettings.ReadWrite`, `offline_access`.
 3. Enable public client flows.
@@ -22,7 +22,7 @@ See [SETUP.md](SETUP.md). Short version:
 ## The `az` CLI fast path
 
 If you have the Azure CLI installed and logged in (`az login`), the whole
-app registration takes one shell snippet — no Portal clicks:
+app registration takes one shell snippet: no Portal clicks:
 
 ```sh
 PERMS='[{"resourceAppId":"00000003-0000-0000-c000-000000000000","resourceAccess":[
@@ -46,7 +46,7 @@ Paste the printed `Client ID` into `azure_config.json`.
 
 ## Multi-account
 
-Each account gets its own profile name — tokens are cached as `token_<profile>.json`.
+Each account gets its own profile name: tokens are cached as `token_<profile>.json`.
 
 ```sh
 python outlook_rebuild.py --profile personal auth
@@ -74,16 +74,16 @@ python outlook_rebuild.py --profile X validate                                # 
 
 Plus standalone scripts:
 
-- `analyze.py <profile>` — sample inbox, dump senders to markdown
-- `inbox_route.py <profile> [--yes-nuke]` — pattern-match inbox by sender, route to folders
-- `trash_sweep.py <profile> [--yes-nuke]` — auth codes / scam patterns >180d to Deleted Items
-- `dead_mail_sweep.py <profile> [--yes-nuke]` — anything in disposable folders >2y to Deleted Items
+- `analyze.py <profile>`: sample inbox, dump senders to markdown
+- `inbox_route.py <profile> [--yes-nuke]`: pattern-match inbox by sender, route to folders
+- `trash_sweep.py <profile> [--yes-nuke]`: auth codes / scam patterns >180d to Deleted Items
+- `dead_mail_sweep.py <profile> [--yes-nuke]`: anything in disposable folders >2y to Deleted Items
 
 ## The configs
 
-- `azure_config.json` — `{"client_id": "...", "authority": "..."}`. From the app reg.
-- `config.json` — folders to create, rules to attach, optional `remap` (old folder → new folder).
-- The patterns in `inbox_route.py` are the **default ROUTES list** — edit
+- `azure_config.json`: `{"client_id": "...", "authority": "..."}`. From the app reg.
+- `config.json`: folders to create, rules to attach, optional `remap` (old folder → new folder).
+- The patterns in `inbox_route.py` are the **default ROUTES list**: edit
   the Personal and Self address lists at the top to add your own contacts.
 
 ## Recommended sequence
@@ -109,14 +109,14 @@ python outlook_rebuild.py --profile personal validate
 
 ## Files
 
-- `outlook_rebuild.py` — main CLI with auth + structural ops
-- `analyze.py` — sender breakdown of inbox
-- `inbox_route.py` — pattern-based inbox triage
-- `trash_sweep.py` — junk older than 180d → Deleted Items
-- `dead_mail_sweep.py` — ancient disposables → Deleted Items
-- `SETUP.md` — Azure app registration walkthrough
-- `azure_config.example.json` — Azure config template
-- `config.example.json` — structural config template
+- `outlook_rebuild.py`: main CLI with auth + structural ops
+- `analyze.py`: sender breakdown of inbox
+- `inbox_route.py`: pattern-based inbox triage
+- `trash_sweep.py`: junk older than 180d → Deleted Items
+- `dead_mail_sweep.py`: ancient disposables → Deleted Items
+- `SETUP.md`: Azure app registration walkthrough
+- `azure_config.example.json`: Azure config template
+- `config.example.json`: structural config template
 
 ## Notes
 

@@ -1,13 +1,13 @@
-# gmail — inbox-rebuild
+# gmail: inbox-rebuild
 
 Gmail inbox rebuild via the official Gmail API.
 
 ## What this gives you
 
 - Full filter and label CRUD (the actual mutation surface, not just read)
-- `batchModify` for up to 1000 messages per call — fast bulk relabeling
+- `batchModify` for up to 1000 messages per call: fast bulk relabeling
 - Multi-label semantics work (a message can be in `Receipts` AND `Self`)
-- OAuth refresh tokens cache locally; reauth ~once a year
+- OAuth refresh tokens cache locally. Reauth ~once a year
 
 ## Setup
 
@@ -16,7 +16,7 @@ Gmail inbox rebuild via the official Gmail API.
 Gmail won't let you do this with someone else's credentials. You need
 your own Google Cloud project + OAuth client. This is free.
 
-1. Go to https://console.cloud.google.com — sign in with the Gmail account
+1. Go to https://console.cloud.google.com: sign in with the Gmail account
    you want to rebuild (or any account you're OK linking).
 2. **Create a new project** (any name).
 3. **APIs & Services → Library** → search "Gmail API" → **Enable**.
@@ -69,17 +69,17 @@ Plus `analyze.py` for sampling your inbox to discover senders worth filtering.
 
 `config.json` defines:
 
-- `preserveLabels` — system labels never to delete (`STARRED`, `IMPORTANT`)
-- `labels[]` — new labels to create (with optional visibility settings)
-- `filters[]` — new filter rules (`criteria` → `action` with `addLabelNames`)
-- `catchupQueries[]` — one-time Gmail search queries to bulk-label historical mail
+- `preserveLabels`: system labels never to delete (`STARRED`, `IMPORTANT`)
+- `labels[]`: new labels to create (with optional visibility settings)
+- `filters[]`: new filter rules (`criteria` → `action` with `addLabelNames`)
+- `catchupQueries[]`: one-time Gmail search queries to bulk-label historical mail
 
-Start from `config.example.json`. There's no built-in default — the
+Start from `config.example.json`. There's no built-in default: the
 "right" taxonomy is personal.
 
 ## Recommended sequence
 
-1. `snapshot` — eyeball current state, count messages per label
+1. `snapshot`: eyeball current state, count messages per label
 2. Export filters via Gmail UI Settings → Filters → "Export" (human-readable backup)
 3. `nuke-filters --yes-nuke`
 4. `flatten --config config.json --restore-inbox --yes-nuke`
@@ -91,17 +91,17 @@ Start from `config.example.json`. There's no built-in default — the
 
 ## Files
 
-- `gmail_rebuild.py` — main CLI
-- `analyze.py` — sample inbox, dump senders + sample subjects to a markdown report
-- `config.example.json` — minimal config to copy and edit
-- `trash_targets.example.json` — sender list for an external trash sweep script
-- `requirements.txt` — Python deps (google-api-python-client + auth libs)
+- `gmail_rebuild.py`: main CLI
+- `analyze.py`: sample inbox, dump senders + sample subjects to a markdown report
+- `config.example.json`: minimal config to copy and edit
+- `trash_targets.example.json`: sender list for an external trash sweep script
+- `requirements.txt`: Python deps (google-api-python-client + auth libs)
 
 ## Notes
 
 - Uses `gmail.modify` scope which *cannot* permanently delete messages. The
   worst the script can do is move to Trash (auto-empties after 30 days).
-- Gmail filters apply to **incoming mail and the Sent folder both** — so a
+- Gmail filters apply to **incoming mail and the Sent folder both**: so a
   `from:me` filter without `to:me` will tag every reply you ever send. Always
   pair "from yourself" patterns with `to:me`.
 - The `$search` operator returns relevance-ranked results, not necessarily all

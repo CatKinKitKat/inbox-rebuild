@@ -25,4 +25,4 @@
 
 ## Notes
 
-<!-- Anything reviewer should know — gotchas, things you weren't sure about, decisions you want pushback on. -->
+<!-- Anything reviewer should know: gotchas, things you weren't sure about, decisions you want pushback on. -->
